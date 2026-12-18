@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#16161a">
+<title>Étiquette</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<svg hidden>
+  <defs>
+    <symbol id="i-settings" viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="i-left" viewBox="0 0 24 24"><path d="M19 12H5m6-6-6 6 6 6"/></symbol>
+    <symbol id="i-right" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 11a8 8 0 0 0-14.5-4L3 9.500M3 4v5.500h5.500M4 13a8 8 0 0 0 14.500 4l2.500-2.500M21 20v-5.500h-5.500"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7.500v5.500M12 16.500v.01"/></symbol>
+    <symbol id="i-photos" viewBox="0 0 24 24"><rect x="3" y="7" width="14" height="14" rx="3"/><path d="M8 3h10a3 3 0 0 1 3 3v10M3 17l4-4 3 3 2-2 5 5"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 8h16M4 16h10"/></symbol>
+    <symbol id="i-tag" viewBox="0 0 24 24"><path d="M4 5.500A1.500 1.500 0 0 1 5.500 4h6.300a2 2 0 0 1 1.400.6l6.200 6.200a2 2 0 0 1 0 2.800l-5.800 5.800a2 2 0 0 1-2.800 0l-6.200-6.200a2 2 0 0 1-.6-1.400z"/><path d="M8.500 8.500v.01"/></symbol>
+    <symbol id="i-annonce" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M8 8h8M8 12h8M8 16h4"/></symbol>
+    <symbol id="i-publier" viewBox="0 0 24 24"><path d="M12 15V4m-4.500 4.500L12 4l4.500 4.500M4 14v3a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3v-3"/></symbol>
+  </defs>
+</svg>
+
+<header class="haut">
+  <button class="icon" popovertarget="menu" aria-label="Menu"><svg><use href="#i-menu"/></svg></button>
+  <span>Étiquette</span>
+</header>
+
+<aside class="menu" id="menu" popover>
+  <button class="brand" data-go="photos" aria-label="Étiquette, retour aux photos"><svg><use href="#i-tag"/></svg><span>Étiquette</span></button>
+  <nav aria-label="Menu principal">
+    <ol>
+      <li><button data-go="photos" data-step="photos"><svg><use href="#i-photos"/></svg>Photos</button></li>
+      <li><button data-go="annonce" data-step="annonce"><svg><use href="#i-annonce"/></svg>Annonce</button></li>
+      <li><button data-go="verification" data-step="verification"><svg><use href="#i-publier"/></svg>Publication</button></li>
+    </ol>
+    <button data-go="reglages" data-step="reglages"><svg><use href="#i-settings"/></svg>Réglages</button>
+  </nav>
+</aside>
+
+<main>
+
+  <section id="acces" hidden>
+    <form class="narrow" id="form-acces">
+      <h1 tabindex="-1">Accéder à vos annonces</h1>
+      <p class="soft">Le mot de passe est celui choisi lors de l'installation. Cet appareil s'en souviendra.</p>
+      <label class="field"><span>Mot de passe</span><input type="password" autocomplete="current-password" required></label>
+      <button class="primary wide">Entrer</button>
+    </form>
+  </section>
+
+  <section id="photos">
+    <div class="notice" id="photos-reglages" hidden>
+      <svg><use href="#i-alert"/></svg>
+      <p><strong>Réglages à terminer</strong><br>Gemini et eBay doivent être connectés avant la première annonce.</p>
+      <button data-go="reglages">Terminer</button>
+    </div>
+
+    <div id="photos-vide" class="drop">
+      <span class="fan" aria-hidden="true"><i></i><i></i><i></i><svg><use href="#i-photos"/></svg></span>
+      <h1 tabindex="-1">Quel objet vendez-vous&nbsp;?</h1>
+      <p class="soft">Choisissez dans votre galerie les photos d'un seul objet. Ajoutez l'étiquette ou la référence&nbsp;: elles rendent l'identification plus sûre.</p>
+      <button class="primary" data-choisir><svg><use href="#i-photos"/></svg>Choisir mes photos</button>
+      <p class="muted only-mouse">ou déposez-les ici depuis Photos ou le Finder</p>
+    </div>
+
+    <div id="photos-choix" hidden>
+      <div class="head">
+        <div>
+          <h1 tabindex="-1">Photos de l'objet</h1>
+          <p class="soft" id="photos-compte"></p>
+        </div>
+      </div>
+      <ul class="tiles" id="tiles"></ul>
+      <div class="tools" id="outils" role="group" aria-label="Photo sélectionnée"></div>
+      <div class="dock">
+        <p class="soft">Retirer une photo ne la supprime pas de votre galerie</p>
+        <button id="relancer" hidden>Relancer l'analyse</button>
+        <button class="primary" id="analyser">Créer l'annonce</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="analyse" hidden>
+    <div class="analyse">
+      <img class="hero-photo" id="analyse-photo" alt="Photo principale">
+      <div>
+        <h1 tabindex="-1">Création de l'annonce</h1>
+        <p class="soft">Environ une minute. Vous pourrez tout modifier ensuite.</p>
+        <ol class="progress" id="progress" aria-live="polite">
+          <li><span class="dot"></span><div><strong>Recherche d'images semblables</strong><p></p></div></li>
+          <li><span class="dot"></span><div><strong>Identification et rédaction</strong><p></p></div></li>
+          <li><span class="dot"></span><div><strong>Prix du marché</strong><p></p></div></li>
+        </ol>
+        <button id="annuler-analyse">Annuler</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="annonce" hidden>
+    <div class="listing">
+      <aside class="gallery">
+        <img class="hero-photo" id="grande" alt="">
+        <div class="thumbs" id="thumbs"></div>
+        <button class="text" data-go="photos">Modifier les photos</button>
+      </aside>
+
+      <div class="sheet">
+        <div class="head">
+          <h1 tabindex="-1">Votre annonce</h1>
+          <button class="text" data-regen="tout"><svg><use href="#i-refresh"/></svg>Tout régénérer</button>
+        </div>
+
+        <div class="notice" id="panne" hidden>
+          <svg><use href="#i-alert"/></svg>
+          <p><strong>Gemini n'a pas répondu</strong><br>Vos photos sont conservées. Réessayez, ou remplissez l'annonce à la main.</p>
+          <button id="reessayer">Réessayer</button>
+        </div>
+
+        <section class="ident" id="ident" aria-labelledby="ident-titre">
+          <div class="row">
+            <h2 id="ident-titre">Objet reconnu</h2>
+            <span class="confidence" id="confiance"></span>
+          </div>
+          <label class="field"><span class="sr">Nom de l'objet</span><input id="objet" autocomplete="off"></label>
+          <button id="regen-objet" hidden>Régénérer avec ce nom</button>
+          <p class="soft" id="indices"></p>
+          <div id="possibles" class="choices" role="group" aria-label="Autres possibilités"></div>
+          <button id="ajout-preuve" hidden><svg><use href="#i-plus"/></svg>Ajouter une photo du dessous</button>
+          <details>
+            <summary>Images semblables trouvées sur le web</summary>
+            <ul class="similar" id="semblables"></ul>
+          </details>
+          <details>
+            <summary>Comparer avec Google Lens</summary>
+            <p class="soft">Dans Chrome, sur Mac&nbsp;: clic droit sur la grande photo, puis «&nbsp;Rechercher avec Google Lens&nbsp;». Sur iPhone et iPad&nbsp;: appui long sur la photo. Collez ensuite le nom trouvé dans le champ ci-dessus.</p>
+          </details>
+        </section>
+
+        <div class="field">
+          <div class="row"><label for="titre">Titre</label><button class="text" data-regen="titre"><svg><use href="#i-refresh"/></svg>Régénérer</button></div>
+          <textarea id="titre" rows="2" maxlength="80" aria-describedby="titre-compte"></textarea>
+          <small id="titre-compte"></small>
+        </div>
+
+        <div class="price">
+          <div>
+            <label for="prix">Prix</label>
+            <div class="montant"><input id="prix" inputmode="decimal" autocomplete="off" aria-describedby="prix-conseil"><span>€</span></div>
+          </div>
+          <div class="market" id="marche">
+            <p id="prix-conseil"></p>
+            <div class="range" aria-hidden="true"><i id="repere"></i></div>
+            <div class="row num soft"><span>55&nbsp;€</span><span>95&nbsp;€</span></div>
+            <details>
+              <summary>Sources du prix</summary>
+              <ul class="sources" id="sources"></ul>
+              <p class="muted">Prix demandés trouvés par Google, à titre indicatif. Ce ne sont pas des ventes conclues.</p>
+            </details>
+          </div>
+        </div>
+
+        <div class="field">
+          <div class="row"><label for="description">Description</label><button class="text" data-regen="description"><svg><use href="#i-refresh"/></svg>Régénérer</button></div>
+          <textarea id="description" rows="9"></textarea>
+        </div>
+
+        <fieldset>
+          <legend>État</legend>
+          <div class="choices" id="etats"></div>
+        </fieldset>
+
+        <label class="field"><span>Catégorie</span>
+          <select id="categorie"></select>
+        </label>
+
+        <fieldset>
+          <legend>Caractéristiques</legend>
+          <div class="specs" id="specs"></div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Livraison et retours</legend>
+          <div class="specs">
+            <label class="field"><span>Envoi</span><select id="envoi"><option>Colissimo</option><option>Mondial Relay</option><option>Remise en main propre</option></select></label>
+            <label class="field"><span>Frais d'envoi</span><input id="frais" inputmode="decimal" value="6,90"></label>
+            <label class="field"><span>Expédition</span><select><option>Sous 2 jours ouvrés</option><option>Sous 3 jours ouvrés</option><option>Sous 5 jours ouvrés</option></select></label>
+            <label class="field"><span>Retours</span><select><option>Non acceptés</option><option>Acceptés sous 14 jours</option><option>Acceptés sous 30 jours</option></select></label>
+          </div>
+        </fieldset>
+
+        <div class="dock">
+          <p class="soft" id="brouillon" role="status">Brouillon enregistré</p>
+          <button class="primary" data-go="verification">Vérifier l'annonce</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="verification" hidden>
+    <div class="listing">
+      <aside class="gallery"><img class="hero-photo" id="verif-photo" alt=""></aside>
+      <div class="sheet">
+        <div>
+          <h1 tabindex="-1">Avant de publier</h1>
+          <p class="soft" id="verif-etat"></p>
+        </div>
+        <ul class="problems" id="problemes"></ul>
+        <div class="summary">
+          <h2 id="verif-titre"></h2>
+          <p class="verif-prix num" id="verif-prix"></p>
+          <dl id="verif-liste"></dl>
+        </div>
+        <div class="dock">
+          <button data-go="annonce">Modifier</button>
+          <button class="primary" id="publier">Publier sur eBay</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="publiee" hidden>
+    <div class="narrow done">
+      <div class="hung"><img id="fin-photo" alt=""><span class="montant num" id="fin-prix"></span></div>
+      <h1 tabindex="-1">Annonce en ligne</h1>
+      <p class="soft" id="fin-titre"></p>
+      <button class="primary wide" data-demo-link>Voir l'annonce sur eBay</button>
+      <button class="wide" id="nouvelle">Vendre un autre objet</button>
+      <p class="muted">Pour la modifier maintenant, passez par eBay</p>
+    </div>
+  </section>
+
+  <section id="reglages" hidden>
+    <div class="settings">
+      <div class="head"><div><h1 tabindex="-1">Réglages</h1><p class="soft" id="reglages-etat"></p></div></div>
+
+      <details class="panel" data-service="gemini">
+        <summary><span><strong>Gemini</strong><small>Reconnaît l'objet et rédige l'annonce</small></span><em class="state"></em></summary>
+        <ol class="guide">
+          <li><strong>Ouvrir Google AI Studio</strong><p>Connectez-vous avec votre compte Google.</p><button data-demo-link>Ouvrir Google AI Studio</button></li>
+          <li><strong>Activer la facturation et créer une clé</strong><p>Le dépôt minimum est de 5&nbsp;$, valable 12&nbsp;mois. Fixez-y aussi un plafond de dépenses.</p></li>
+          <li><strong>Coller la clé</strong><label class="field"><span>Clé Gemini</span><input type="password" autocomplete="off"></label><button class="primary" data-connect="gemini">Tester la clé</button></li>
+        </ol>
+        <div class="linked"><p>Clé enregistrée et testée. Elle n'est plus jamais affichée.</p><button data-disconnect="gemini">Remplacer la clé</button></div>
+      </details>
+
+      <details class="panel" data-service="vision">
+        <summary><span><strong>Recherche par image</strong><small>Retrouve l'objet sur le web avec Google Cloud Vision</small></span><em class="state"></em></summary>
+        <ol class="guide">
+          <li><strong>Activer Cloud Vision</strong><p>1&nbsp;000 images par mois sont gratuites, soit environ 330 annonces.</p><button data-demo-link>Ouvrir Google Cloud</button></li>
+          <li><strong>Coller l'accès</strong><label class="field"><span>Clé Cloud Vision</span><input type="password" autocomplete="off"></label><button class="primary" data-connect="vision">Tester l'accès</button></li>
+        </ol>
+        <div class="linked"><p>Accès enregistré et testé.</p><button data-disconnect="vision">Remplacer l'accès</button></div>
+      </details>
+
+      <details class="panel" data-service="ebay">
+        <summary><span><strong>eBay</strong><small>Vérifie et publie vos annonces</small></span><em class="state"></em></summary>
+        <ol class="guide">
+          <li><strong>Créer un compte développeur</strong><p>Il est distinct de votre compte eBay habituel. eBay doit le valider, ce qui peut prendre du temps.</p><button data-demo-link>Ouvrir le portail développeur</button></li>
+          <li><strong>Créer les clés Production</strong><p>eBay demande d'abord de régler la notification de suppression de compte. L'exemption est réservée aux apps qui ne conservent pas de données eBay&nbsp;: à vous de décider si elle s'applique.</p></li>
+          <li><strong>Coller les clés</strong><label class="field"><span>App ID</span><input autocomplete="off"></label><label class="field"><span>Cert ID</span><input type="password" autocomplete="off"></label></li>
+          <li><strong>Relier l'adresse de retour</strong><p>Copiez cette adresse dans le portail eBay, puis collez ici le RuName obtenu.</p><div class="copy"><code>https://etiquette.exemple.workers.dev/ebay/retour</code><button id="copier">Copier</button></div><label class="field"><span>RuName</span><input autocomplete="off"></label></li>
+          <li><strong>Autoriser l'app</strong><p>Vous donnez votre accord sur le site d'eBay. L'app ne voit jamais votre mot de passe.</p><button class="primary" data-connect="ebay">Se connecter à eBay</button></li>
+        </ol>
+        <div class="linked"><p>Compte connecté&nbsp;: <strong>vendeur_exemple</strong>. Autorisation à renouveler en juin 2028.</p><button data-disconnect="ebay">Déconnecter</button></div>
+      </details>
+
+      <details class="panel" data-service="vente">
+        <summary><span><strong>Vente</strong><small>Valeurs reprises dans chaque nouvelle annonce</small></span><em class="state"></em></summary>
+        <div class="specs">
+          <label class="field"><span>Code postal</span><input inputmode="numeric" maxlength="5" value="69001"></label>
+          <label class="field"><span>Envoi</span><select><option>Colissimo</option><option>Mondial Relay</option></select></label>
+          <label class="field"><span>Frais d'envoi</span><input inputmode="decimal" value="6,90"></label>
+          <label class="field"><span>Retours</span><select><option>Non acceptés</option><option>Acceptés sous 14 jours</option></select></label>
+        </div>
+      </details>
+    </div>
+  </section>
+</main>
+
+<dialog id="dialogue" aria-labelledby="dialogue-titre">
+  <form method="dialog">
+    <h2 id="dialogue-titre"></h2>
+    <p class="soft" id="dialogue-texte"></p>
+    <div class="actions"><button value="non">Annuler</button><button class="primary" value="oui" id="dialogue-oui"></button></div>
+  </form>
+</dialog>
+
+<div class="toast" id="toast" role="status" hidden><span></span><button class="text"></button></div>
+<input type="file" id="fichiers" accept="image/*" multiple hidden>
+
+<script src="demo.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

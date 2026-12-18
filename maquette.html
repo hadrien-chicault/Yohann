@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maquette Étiquette</title>
+<style>
+  * { box-sizing: border-box; margin: 0 }
+  body { height: 100dvh; display: flex; flex-direction: column; background: #cfcdc7; color: #1c1b19; font: 14px/1.4 system-ui, sans-serif }
+  header { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; padding: 12px 20px; background: #fff }
+  label { display: flex; align-items: center; gap: 8px }
+  select { font: inherit; min-height: 36px; padding: 4px 8px; border: 1px solid #85827a; border-radius: 8px; background: #fff; color: inherit }
+  p { color: #5b5852; margin-left: auto }
+  #scene { flex: 1; min-height: 0; display: grid; place-items: center; overflow: hidden }
+  #cadre { flex: none; background: #111; border: 10px solid #111; overflow: hidden }
+  iframe { display: block; width: 100%; height: 100%; border: 0; background: #fff }
+</style>
+</head>
+<body>
+<header>
+  <strong>Maquette</strong>
+  <label>Appareil <select id="appareil">
+    <option value="1280,800,12">Mac</option><option value="820,1180,28">iPad vertical</option><option value="1180,820,28">iPad horizontal</option><option value="390,844,48">iPhone</option>
+  </select></label>
+  <label>Thème <select id="theme"><option value="light">Clair</option><option value="dark">Sombre</option></select></label>
+  <label>Écran <select id="ecran">
+    <option value="photos-vide">1. Accueil</option><option value="photos">2. Photos choisies</option><option value="analyse">3. Analyse</option>
+    <option value="annonce">4. Annonce</option><option value="annonce,doute">4 bis. Objet incertain</option><option value="annonce,panne">4 ter. Gemini en panne</option>
+    <option value="verification">5. Vérification</option><option value="verification,refus">5 bis. Refus d'eBay</option><option value="publiee">6. Annonce en ligne</option>
+    <option value="reglages">7. Réglages</option><option value="reglages,premiere">7 bis. Première connexion</option><option value="acces">8. Mot de passe</option>
+  </select></label>
+  <p>Données d'exemple. Rien n'est envoyé ni enregistré.</p>
+</header>
+<div id="scene"><div id="cadre"><iframe src="public/index.html" title="Application"></iframe></div></div>
+<script>
+  const $ = id => document.getElementById(id), app = document.querySelector("iframe");
+  const envoyer = m => app.contentWindow.postMessage(m, "*");
+  const taille = () => {
+    const [l, h, r] = $("appareil").value.split(",").map(Number), s = $("scene"), c = $("cadre");
+    const e = Math.min(1, (s.clientWidth - 32) / (l + 20), (s.clientHeight - 32) / (h + 20));
+    Object.assign(c.style, { width: l + 20 + "px", height: h + 20 + "px", borderRadius: r + "px", zoom: e });
+  };
+  const theme = () => envoyer({ theme: $("theme").value });
+  const ecran = () => { const [e, scenario] = $("ecran").value.split(","); envoyer({ ecran: e, scenario }); };
+  $("appareil").onchange = taille; $("theme").onchange = theme; $("ecran").onchange = ecran; onresize = taille;
+  addEventListener("message", e => { if (e.data === "pret") { theme(); ecran(); } });
+  taille();
+</script>
+</body>
+</html>
