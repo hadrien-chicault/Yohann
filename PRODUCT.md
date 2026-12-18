@@ -54,8 +54,8 @@ Les photos d'un seul objet suffisent pour obtenir une annonce complète et modif
 
 ## Evidence on Hand
 
-- Maquette cliquable : `maquette.html` (appareils, thèmes, situations) et `public/`.
-- Toutes les données de `public/demo.js` sont fictives : appareil photo dessiné, prix, sources, images semblables. Le compte `vendeur_exemple` et l'adresse `etiquette.exemple.workers.dev` de `public/index.html` le sont aussi.
+- Maquette cliquable : `maquette.html` (appareils, thèmes, situations) et `docs/`.
+- Toutes les données de `docs/demo.js` sont fictives : appareil photo dessiné, prix, sources, images semblables. Le compte `vendeur_exemple` et l'adresse `etiquette.exemple.workers.dev` de `docs/index.html` le sont aussi.
 - Aucune vraie photo d'objet, aucun témoignage, aucune mesure de temps gagné. Ne pas en inventer.
 
 ## Product Principles

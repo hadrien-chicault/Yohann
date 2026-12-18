@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff">
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#16161a">
+<meta name="robots" content="noindex">
 <title>Étiquette</title>
 <link rel="stylesheet" href="style.css">
 </head>
@@ -69,6 +70,7 @@
       <p class="soft">Choisissez dans votre galerie les photos d'un seul objet. Ajoutez l'étiquette ou la référence&nbsp;: elles rendent l'identification plus sûre.</p>
       <button class="primary" data-choisir><svg><use href="#i-photos"/></svg>Choisir mes photos</button>
       <p class="muted only-mouse">ou déposez-les ici depuis Photos ou le Finder</p>
+      <p class="muted">Maquette&nbsp;: quelles que soient vos photos, l'annonce montrée est toujours le même exemple. Rien n'est envoyé à eBay.</p>
     </div>
 
     <div id="photos-choix" hidden>
@@ -192,7 +194,7 @@
             <label class="field"><span>Envoi</span><select id="envoi"><option>Colissimo</option><option>Mondial Relay</option><option>Remise en main propre</option></select></label>
             <label class="field"><span>Frais d'envoi</span><input id="frais" inputmode="decimal" value="6,90"></label>
             <label class="field"><span>Expédition</span><select><option>Sous 2 jours ouvrés</option><option>Sous 3 jours ouvrés</option><option>Sous 5 jours ouvrés</option></select></label>
-            <label class="field"><span>Retours</span><select><option>Non acceptés</option><option>Acceptés sous 14 jours</option><option>Acceptés sous 30 jours</option></select></label>
+            <label class="field"><span>Retours</span><select id="retours"><option>Acceptés sous 14 jours</option><option>Acceptés sous 30 jours</option></select></label>
           </div>
         </fieldset>
 
@@ -239,7 +241,7 @@
 
   <section id="reglages" hidden>
     <div class="settings">
-      <div class="head"><div><h1 tabindex="-1">Réglages</h1><p class="soft" id="reglages-etat"></p></div></div>
+      <div class="head"><div><h1 tabindex="-1">Réglages</h1><p class="soft" id="reglages-etat"></p><p class="muted">Maquette&nbsp;: ne saisissez ni vraie clé ni vrai mot de passe.</p></div></div>
 
       <details class="panel" data-service="gemini">
         <summary><span><strong>Gemini</strong><small>Reconnaît l'objet et rédige l'annonce</small></span><em class="state"></em></summary>
@@ -278,7 +280,7 @@
           <label class="field"><span>Code postal</span><input inputmode="numeric" maxlength="5" value="69001"></label>
           <label class="field"><span>Envoi</span><select><option>Colissimo</option><option>Mondial Relay</option></select></label>
           <label class="field"><span>Frais d'envoi</span><input inputmode="decimal" value="6,90"></label>
-          <label class="field"><span>Retours</span><select><option>Non acceptés</option><option>Acceptés sous 14 jours</option></select></label>
+          <label class="field"><span>Retours</span><select><option>Acceptés sous 14 jours</option><option>Acceptés sous 30 jours</option></select></label>
         </div>
       </details>
     </div>

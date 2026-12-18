@@ -1,6 +1,6 @@
 # Design : Étiquette
 
-Outil de travail : la photo de l'objet porte la couleur, l'interface reste neutre. Source de vérité : `public/style.css` (variables en tête de fichier).
+Outil de travail : la photo de l'objet porte la couleur, l'interface reste neutre. Source de vérité : `docs/style.css` (variables en tête de fichier).
 
 ## Couleurs (clair / sombre)
 

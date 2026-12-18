@@ -227,6 +227,7 @@ function problemes() {
   if (!a.description.trim()) p.push(["La description est vide", "#description"]);
   if (!a.etat) p.push(["Choisissez l'état de l'objet", "#etats input"]);
   for (const nom of OBLIGATOIRES) if (!a.specs[nom]?.trim()) p.push([`eBay demande la caractéristique « ${nom} »`, `#specs label:nth-child(${Object.keys(a.specs).indexOf(nom) + 1}) input`]);
+  if ($("#envoi").value !== "Remise en main propre" && !(nombre($("#frais").value) >= 0)) p.push(["Les frais d'envoi ne sont pas valides", "#frais"]);
   if (etat.scenario === "refus" && $("#frais").value === $("#frais").defaultValue) p.push(["eBay refuse ces frais d'envoi pour cette catégorie", "#frais"]);
   return p;
 }
@@ -250,7 +251,8 @@ async function rendreVerification() {
   const envoi = $("#envoi").value, frais = $("#frais").value;
   $("#verif-liste").replaceChildren(...[
     ["État", a.etat || "À choisir"], ["Catégorie", a.categorie], ["Photos", etat.photos.length],
-    ["Envoi", envoi === "Remise en main propre" ? envoi : `${envoi}, ${euros(frais)}`],
+    ["Envoi", envoi === "Remise en main propre" ? envoi : `${envoi}, ${nombre(frais) >= 0 ? euros(frais) : "frais à corriger"}`],
+    ["Retours", $("#retours").value],
     ["Frais de mise en vente eBay", p.length ? "Connus après correction" : euros(0)],
   ].map(([k, v]) => el("div", {}, el("dt", { textContent: k }), el("dd", { textContent: v }))));
   $("#publier").disabled = p.length > 0;
